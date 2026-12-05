@@ -2,8 +2,12 @@ import { expect, test, type Page } from "@playwright/test";
 
 async function fillRequest(page: Page, path = "/resources/dlm-specification") {
   await page.goto(path, { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Full Document", exact: true }).first().click();
   const form = page.locator(".full-document-form").first();
+  // The button is inert until React hydrates; retry the click until the form opens.
+  await expect(async () => {
+    await page.getByRole("button", { name: "Full Document", exact: true }).first().click();
+    await expect(form).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
   await form.getByLabel("Name", { exact: true }).fill("Alex Example");
   await form.getByLabel("Employer / Institution").fill("Example Company");
   await form.getByLabel("Title", { exact: true }).fill("IT Director");
@@ -26,7 +30,7 @@ for (const path of ["/resources/dlm-specification", "/company"]) {
     });
     const form = await fillRequest(page, path);
     await form.getByRole("button", { name: "Request Link", exact: true }).click();
-    await expect(page.getByRole("status")).toContainText("Your download email is on its way");
+    await expect(page.locator(".full-document-note[role=status]")).toContainText("Your download email is on its way");
     expect(submissions).toBe(1);
     await expect(form).toHaveCount(0);
     await expect(page).toHaveURL(new RegExp(`${path}$`));
@@ -45,9 +49,9 @@ test("shows server errors, keeps entered fields, and permits retry", async ({ pa
   await form.getByRole("button", { name: "Request Link", exact: true }).click();
   await expect(form.getByRole("alert")).toContainText("Email temporarily unavailable");
   await expect(form.getByLabel("Email", { exact: true })).toHaveValue("alex@example.com");
-  await expect(page.getByRole("status")).toHaveCount(0);
+  await expect(page.locator(".full-document-note[role=status]")).toHaveCount(0);
   await form.getByRole("button", { name: "Request Link", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Your download email is on its way");
+  await expect(page.locator(".full-document-note[role=status]")).toContainText("Your download email is on its way");
 });
 
 test("prevents duplicate submissions while sending", async ({ page }) => {
@@ -67,7 +71,7 @@ test("prevents duplicate submissions while sending", async ({ page }) => {
     element.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
   });
   release();
-  await expect(page.getByRole("status")).toBeVisible();
+  await expect(page.locator(".full-document-note[role=status]")).toBeVisible();
   expect(submissions).toBe(1);
 });
 
@@ -76,7 +80,7 @@ test("shows a failure rather than confirmation for a network error", async ({ pa
   const form = await fillRequest(page);
   await form.getByRole("button", { name: "Request Link", exact: true }).click();
   await expect(form.getByRole("alert")).toContainText("We couldn't confirm your request");
-  await expect(page.getByRole("status")).toHaveCount(0);
+  await expect(page.locator(".full-document-note[role=status]")).toHaveCount(0);
 });
 
 for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
