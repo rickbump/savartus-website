@@ -96,3 +96,18 @@ test("unknown legacy URLs are not redirected to unrelated pages", async ({ reque
     expect(response.status(), path).toBe(404);
   }
 });
+
+test("the V6 specification PDF link redirects to the current release", async ({ request }) => {
+  const response = await request.get(
+    "/downloads/specification/Enterprise%20Data%20Lifecycle%20Specification%20v6.pdf",
+    { maxRedirects: 0 }
+  );
+  expect(response.status()).toBe(307);
+  expect(decodeURIComponent(new URL(response.headers().location, "http://localhost:3000").pathname))
+    .toBe("/downloads/specification/EDL Specification v1_0_20261205.pdf");
+  const followed = await request.get(
+    "/downloads/specification/Enterprise%20Data%20Lifecycle%20Specification%20v6.pdf"
+  );
+  expect(followed.status()).toBe(200);
+  expect(followed.headers()["content-type"]).toContain("application/pdf");
+});
