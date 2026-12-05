@@ -70,7 +70,7 @@ No visitor email application is opened, and no credentials are exposed to the br
    AZURE_CLIENT_ID=YOUR_ENTRA_APPLICATION_CLIENT_ID
    AZURE_CLIENT_SECRET=YOUR_ENTRA_APPLICATION_SECRET_VALUE
    SPECIFICATION_SENDER_EMAIL=info@savartus.com
-   SPECIFICATION_DOWNLOAD_URL=https://www.savartus.com/downloads/specification/Enterprise%20Data%20Lifecycle%20Specification%201.0.pdf
+   SPECIFICATION_DOWNLOAD_URL=https://www.savartus.com/downloads/specification/EDL%20Specification%20v1_0_20261205.pdf
    ```
 
    The sender and download URL above are examples: confirm the actual sender and
