@@ -33,6 +33,125 @@ export type InsightArticle = {
 
 export const insightArticles: InsightArticle[] = [
   {
+    slug: "your-data-has-many-homes-who-governs-its-lifecycle",
+    title: "Your Data Has Many Homes. Who Governs Its Lifecycle?",
+    seoTitle: "Your Data Has Many Homes. Who Governs Its Lifecycle?",
+    seoDescription:
+      "Why enterprise information needs a consistent lifecycle governance architecture that spans applications, cloud platforms, AI, and storage providers.",
+    description:
+      "Why enterprise information needs a consistent governance architecture that transcends applications, infrastructure, and storage providers.",
+    excerpt:
+      "Applications, clouds, AI platforms, and storage systems each govern their own piece. Who governs the lifecycle of the information itself?",
+    category: "DATA LIFECYCLE",
+    author: "Savartus",
+    publishedDate: "2026-12-05",
+    readingTime: "6 min read",
+    status: "published",
+    featured: true,
+
+    sections: [
+      {
+        paragraphs: [
+          "Over the past few decades, enterprises have invested enormous sums in systems that create, process, protect, analyze, and store information. Business applications run transactions, collaboration platforms hold documents, cloud platforms supply elastic infrastructure, and storage systems balance capacity against performance. Now AI platforms are adding entirely new ways to consume and transform what all of those systems hold. Each of them does its job well. But as information moves among them, a question that used to be easy to ignore becomes hard to avoid: who is responsible for the lifecycle of the information itself? Not the application, not the storage array, not the cloud account, but the information.",
+        ],
+      },
+      {
+        heading: "Governance is fragmented by design",
+        paragraphs: [
+          "Consider a manufacturer bringing a new product to market. The engineering drawings live in a product lifecycle management system, supplier agreements sit in a document management platform, and testing produces thousands of files of its own. Conversations happen in collaboration tools, production data lands in databases, and AI tools generate analyses and summaries from all of it. Eventually some of that material moves into long-term preservation. Every one of those environments has its own retention settings, access controls, protection mechanisms, and administrators, yet the information all belongs to the same business initiative.",
+          "So what happens when the product is discontinued, a warranty obligation changes, or a safety investigation begins? Someone has to coordinate lifecycle decisions across all of those systems, and changing a policy in one of them does nothing to the obligations enforced by the others. In most organizations the problem is not a shortage of governance tools. It is that governance has to be coordinated across organizational and technological boundaries that no single tool was built to cross.",
+        ],
+      },
+      {
+        heading: "The building blocks already exist",
+        paragraphs: [
+          "The industry has built increasingly capable tools for managing and protecting information. Microsoft Purview, for example, provides retention policies and labels for supported Microsoft 365 workloads, including event-based retention, records management, and disposition review. Amazon S3 Object Lock supports retention periods and legal holds that protect specific object versions from being modified or deleted. Enterprise applications, records platforms, backup products, and storage systems each contribute their own pieces as well.",
+          "These are valuable, commercially available capabilities, and nobody should want to throw them away. The architectural opportunity is to coordinate them around common business requirements, so that an organization can improve how it manages the lifecycle of its information without first replacing the infrastructure it already runs.",
+        ],
+      },
+      {
+        heading: "Information needs an identity beyond its location",
+        paragraphs: [
+          "A file path tells you where a file lives, an object key identifies an object inside one storage environment, and an application identifier ties a record to a particular system. Each is useful, but none of them follows the information through its whole life. When information is migrated, replicated, converted, exported, or preserved apart from the application that created it, those identifiers tend to break, multiply, or simply stay behind.",
+          "At Savartus, we are developing an Enterprise Data Lifecycle Management architecture around what we call the Enterprise Information Object™ (EIO). An EIO is a logical representation of an information asset that does not depend on where it is physically stored. It can carry the information's identity together with its metadata, ownership, relationships, provenance, and lifecycle history. The aim is not to replace file paths or application IDs, which will always have a role, but to provide continuity across every environment the information passes through. Applications get retired and storage platforms get replaced; the identity of the information, and the obligations attached to it, should outlast both.",
+        ],
+      },
+      {
+        heading: "Information has more than one state",
+        paragraphs: [
+          "Traditional lifecycle models describe information as active, inactive, archived, or eligible for deletion. Those labels are useful, but they rarely tell the whole story. The same file can be in active use, confidential, under a retention obligation, protected by an immutable copy, and valuable to an AI initiative, all at once, and no single label captures that.",
+          "The Enterprise Data State Vector™ (EDSV) proposed in the Savartus specification describes information along several dimensions instead: business value and availability requirements; retention and disposition obligations; security, classification, and protection requirements; storage location and preservation status; integrity, relationships, and provenance; and the risk and confidence associated with what is known about it. Taken together, these dimensions give a decision process the context it needs to determine what should happen to an asset next.",
+          "The idea has a well-established parallel in security. NIST SP 800-162 describes attribute-based access control, in which attributes are evaluated against policies to decide whether a requested operation is allowed. Enterprise Data Lifecycle Management applies the same attribute-driven thinking to a broader set of decisions: not just who may access information, but where it should live, how it should be protected, how long it must be kept, and when it may be disposed of.",
+        ],
+      },
+      {
+        heading: "Separate the business decision from the technical execution",
+        paragraphs: [
+          "What if an enterprise could define its lifecycle requirements independently of the technologies that carry them out? A business policy might state that certain information requires verified preservation, restricted access, residency in a particular geography, or a defined retention period. A decision process would evaluate the information's current state against those requirements, and an execution layer would then direct the appropriate application or infrastructure to take the authorized action. That infrastructure might be cloud object storage, flash, disk, tape, optical preservation, or some combination, but the business requirement stays in charge either way.",
+          "This separation also forces a useful distinction between what was intended and what actually happened. A policy that requires preservation does not prove that preservation took place, so execution has to be confirmed, exceptions have to be handled, and outcomes have to be recorded. The U.S. National Archives' Universal Electronic Records Management Requirements reflect the same breadth of responsibility, covering capture, maintenance and use, disposal, transfer, metadata, and reporting.",
+        ],
+      },
+      {
+        heading: "Adoption doesn't require a revolution",
+        paragraphs: [
+          "None of this should begin with a mandate to replace every application or storage system. A more practical path is incremental. Start by observing the information environments you already have, establish persistent identities for the information that matters most, connect and normalize the relevant metadata, and measure current practice against enterprise policy. Introduce automation where decisions are well understood and their execution can be verified, and expand toward more autonomous governance as integration, confidence, and organizational maturity grow.",
+          "Human judgment remains essential throughout, particularly for ambiguous obligations, conflicting policies, sensitive exceptions, and consequential decisions such as irreversible disposition. An incremental approach lets organizations strengthen lifecycle governance while continuing to benefit from the investments they have already made.",
+        ],
+      },
+      {
+        heading: "The next step in enterprise information management",
+        paragraphs: [
+          "Enterprises have spent decades getting better at creating, processing, and storing data. The next opportunity is to manage information as a durable business asset across its entire life, and AI makes that more pressing. Information once written off as inactive can become valuable again, historical records can contribute to new discoveries, and original sources may be needed to validate what automated systems conclude.",
+          "The systems will change, storage technologies will evolve, and business requirements will keep developing. Through all of it, the information has to remain governable. Storage is a technology decision; the information lifecycle is a business decision. Perhaps the most important question for the next generation of enterprise information management is not where information resides, but whether the enterprise can consistently decide what should happen to it, wherever it resides.",
+        ],
+      },
+    ],
+
+    relatedLinks: [
+      {
+        label: "Enterprise Data Lifecycle™ Specification",
+        href: "/resources/dlm-specification",
+        description:
+          "Read the architecture behind the Enterprise Information Object™ and the Enterprise Data State Vector™.",
+      },
+      {
+        label: "Explore Data Lifecycle Management",
+        href: "/data-lifecycle-management",
+        description:
+          "See how Savartus separates lifecycle decisions from the technology that carries them out.",
+      },
+    ],
+
+    sourceLinks: [
+      {
+        label: "Microsoft Purview retention",
+        href: "https://learn.microsoft.com/en-us/purview/retention",
+        description: "Retention policies and labels for Microsoft 365 workloads.",
+      },
+      {
+        label: "Amazon S3 Object Lock",
+        href: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+        description: "Retention periods and legal holds for S3 object versions.",
+      },
+      {
+        label: "NIST SP 800-162",
+        href: "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+        description: "Guide to attribute-based access control (ABAC).",
+      },
+      {
+        label: "NARA Universal ERM Requirements",
+        href: "https://www.archives.gov/records-mgmt/policy/universalermrequirements",
+        description: "U.S. National Archives electronic records management requirements.",
+      },
+    ],
+
+    relatedArticleSlugs: [
+      "why-do-we-manage-data-based-on-its-birthday",
+      "technology-changes-information-persists",
+      "compliance-retention-right-information-right-time",
+    ],
+  },
+  {
     slug: "why-do-we-manage-data-based-on-its-birthday",
     seoDescription:
       "Govern enterprise information by value, risk, retention, protection, and business requirements rather than age alone. Explore a state-based lifecycle approach.",
@@ -46,7 +165,6 @@ export const insightArticles: InsightArticle[] = [
     publishedDate: "2026-09-23",
     readingTime: "5 min read",
     status: "published",
-    featured: true,
 
     sections: [
       {
@@ -106,6 +224,7 @@ export const insightArticles: InsightArticle[] = [
     ],
 
     relatedArticleSlugs: [
+      "your-data-has-many-homes-who-governs-its-lifecycle",
       "old-data-isnt-necessarily-cold-data",
       "a-file-turning-90-days-old-isnt-a-business-event",
     ],
@@ -520,6 +639,7 @@ export const insightArticles: InsightArticle[] = [
     ],
 
     relatedArticleSlugs: [
+      "your-data-has-many-homes-who-governs-its-lifecycle",
       "why-optical-storage-matters-again-in-the-ai-era",
       "why-do-we-manage-data-based-on-its-birthday",
     ],
@@ -1429,6 +1549,7 @@ export const insightArticles: InsightArticle[] = [
     ],
 
     relatedArticleSlugs: [
+      "your-data-has-many-homes-who-governs-its-lifecycle",
       "long-term-digital-retention-with-els100",
       "the-evidence-must-outlive-the-storage-system",
       "government-records-public-access-permanent-preservation",
