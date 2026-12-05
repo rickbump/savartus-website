@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   redirects() {
     return [
       {
+        // Older download emails link to the V6 draft; send them to the current release.
+        source: "/downloads/specification/Enterprise%20Data%20Lifecycle%20Specification%20v6.pdf",
+        destination: "/downloads/specification/EDL%20Specification%20v1_0_20261205.pdf",
+        permanent: false,
+      },
+      {
         source: "/about",
         destination: "/company",
         permanent: true,
