@@ -97,6 +97,53 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <section id="recovery-checklist" className="resources-section">
+        <div className="site-container">
+          <div className="resources-section-header">
+            <p className="resources-eyebrow">RECOVERY READINESS</p>
+
+            <h2>
+              Could you recover if your
+              <br />
+              backups were hit too?
+            </h2>
+            <p className="resources-lead">
+              Attackers usually go after backups first. This one-page,
+              12-question checklist helps leaders test whether at least one
+              copy of the data they could never recreate is out of reach of
+              the network, of every administrator account, and of a stolen
+              password. It is free to download and share with your board,
+              insurer, or IT team.
+            </p>
+          </div>
+
+          <div className="resources-grid">
+            <a
+              href="/downloads/checklists/Savartus-Recovery-Checklist.pdf"
+              className="resources-card"
+              download
+            >
+              <span>CHECKLIST · PDF</span>
+              <h3>Independent Recovery Checklist</h3>
+              <p>
+                Twelve yes-or-no questions on what you can&apos;t lose, whether
+                any copy is truly out of reach, and whether recovery has been
+                proven rather than assumed.
+              </p>
+            </a>
+
+            <Link href="/preservation" className="resources-card">
+              <span>SOLUTION</span>
+              <h3>Offline Optical Retention</h3>
+              <p>
+                See how physically immutable optical copies are verified,
+                cataloged, and kept off the network.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section id="active-archive" className="resources-section">
         <div className="site-container">
           <div className="resources-section-header">
