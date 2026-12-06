@@ -97,6 +97,15 @@ test("unknown legacy URLs are not redirected to unrelated pages", async ({ reque
   }
 });
 
+test("the recovery checklist PDF is linked from Resources and downloadable", async ({ request }) => {
+  const href = "/downloads/checklists/Savartus-Recovery-Checklist.pdf";
+  const page = await request.get("/resources");
+  expect(await page.text()).toContain(`href="${href}"`);
+  const pdf = await request.get(href);
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+});
+
 test("the V6 specification PDF link redirects to the current release", async ({ request }) => {
   const response = await request.get(
     "/downloads/specification/Enterprise%20Data%20Lifecycle%20Specification%20v6.pdf",
